@@ -14,6 +14,7 @@ Requirements: Python 3, pandas, numpy, scikit-learn, matplotlib, seaborn.
 
 - **Preparation:** removed duplicates and implausible values (prices under $500 or over $150K, odometer outside 100-400K miles, years before 1990), leaving about 321K listings. Engineered vehicle age and miles per year, converted cylinders to a number, treated missing categories as "unknown", and modeled `log(price)`.
 - **Modeling:** baseline, linear regression, Ridge and Lasso (alpha tuned with 5-fold cross-validation), and gradient boosting (grid search, 3-fold CV), evaluated on a held-out 20% test set.
+- **Evaluation metric:** RMSE is the primary metric (used to tune and rank models) because it is in the target's units and penalizes costly large pricing misses. MAE (typical miss, robust to outliers) and R² (share of price variation explained) are reported alongside it. Models are fit to `log(price)`, so tuning-time errors are roughly percentage errors, and final errors are reported in dollars.
 - **Interpretation:** permutation importance for the boosting model and Ridge coefficients for effect direction and size.
 
 ## Model Results (test set)
